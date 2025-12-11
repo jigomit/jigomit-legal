@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Font preconnects removed - using system fonts for optimal mobile performance -->
+    <!-- Hero image preload removed - fetchpriority="high" + loading="eager" provide sufficient optimization -->
+
+    <!-- Primary Meta Tags -->
+    <title>Legal Crest - Legal Marketing Studio | Strategic Legal Marketing Solutions</title>
+    <meta name="title" content="Legal Crest - Legal Marketing Studio | Strategic Legal Marketing Solutions" />
+    <meta name="description" content="Elite legal marketing studio specializing in regulatory strategy, litigation campaigns, deal velocity, crisis management, and thought leadership for Am Law 100 firms and boutiques." />
+    <meta name="keywords" content="legal marketing, law firm marketing, litigation campaigns, legal strategy, crisis management, thought leadership, legal services marketing" />
+    <meta name="author" content="Legal Crest" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://legalcrest.com/" />
+
+    <!-- Google Fonts removed - using native system fonts for instant render and 90+ mobile performance -->
+
+    <!-- Critical Inline CSS for instant render -->
+    <style>
+      /* CSS Variables for instant theme application */
+      :root {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --bg-tertiary: #334155;
+        --card-bg: rgba(30, 41, 59, 0.8);
+        --border: rgba(148, 163, 184, 0.12);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent-cyan: #00E5FF;
+        --accent-purple: #a855f7;
+        --btn-primary-bg: linear-gradient(135deg, #06b6d4 0%, #a855f7 100%);
+        --heading-gradient: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+        --nav-surface: rgba(15, 23, 42, 0.85);
+        --layout-max-width: 1440px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.6;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* Loading skeleton to prevent FOUC and blank screen */
+      #app-loader {
+        /* Absolute position overlays the hidden #app without taking flow space */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: var(--bg-primary);
+        display: flex;
+        flex-direction: column;
+        z-index: 9999;
+      }
+
+      /* Skeleton Navigation */
+      .skeleton-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      }
+
+      .skeleton-logo {
+        width: 160px;
+        height: 32px;
+        background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 4px;
+      }
+
+      .skeleton-nav-links {
+        display: none;
+        gap: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .skeleton-nav-links {
+          display: flex;
+        }
+      }
+
+      .skeleton-link {
+        width: 80px;
+        height: 20px;
+        background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 4px;
+      }
+
+      /* Skeleton Hero Section */
+      .skeleton-hero {
+        padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4rem);
+        flex: 1;
+      }
+
+      .skeleton-hero-grid {
+        display: grid;
+        gap: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      @media (min-width: 900px) {
+        .skeleton-hero-grid {
+          grid-template-columns: repeat(2, 1fr);
+          align-items: center;
+        }
+      }
+
+      /* Real H1 in skeleton for instant LCP */
+      .skeleton-eyebrow {
+        font-size: clamp(0.875rem, 2vw, 1rem);
+        font-weight: 500;
+        color: #00E5FF;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+      }
+
+      .skeleton-h1 {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        line-height: 1.2;
+        margin: 0 0 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        /* Fallback for browsers that don't support background-clip */
+        color: #ffffff;
+      }
+
+      .skeleton-lead {
+        font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+        line-height: 1.7;
+        color: #cbd5e1;
+        margin-bottom: 1rem;
+        max-width: 90%;
+      }
+
+      .skeleton-button {
+        width: 180px;
+        height: 48px;
+        background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 24px;
+        margin-top: 1.5rem;
+      }
+
+      .skeleton-image {
+        width: 100%;
+        height: 400px;
+        background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 12px;
+      }
+
+      /* Skeleton Footer - prevents CLS by reserving exact footer space */
+      .skeleton-footer {
+        margin-top: 4rem;
+        min-height: 550px;
+        height: 550px;
+        border-top: 1px solid rgba(148, 163, 184, 0.1);
+        padding: 3.5rem 0 2.5rem;
+        overflow: hidden;
+      }
+
+      @media (min-width: 900px) {
+        .skeleton-title {
+          height: 64px;
+        }
+        .skeleton-image {
+          height: 500px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .skeleton-footer {
+          min-height: 350px;
+          height: 350px;
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      /* Real app starts hidden, reveals when mounted */
+      #app {
+        opacity: 0;
+        transition: opacity 0.3s ease-in;
+      }
+
+      .app-mounted #app {
+        opacity: 1;
+      }
+
+      /* Hide loader when app is mounted */
+      .app-mounted #app-loader {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease-out;
+      }
+
+      .app-mounted #app-loader.hidden {
+        display: none;
+      }
+
+      /* Critical CSS for hero section - ensures instant LCP */
+      .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4rem);
+        position: relative;
+        opacity: 1;
+        transform: translateY(0);
+        will-change: auto;
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: clamp(2rem, 5vw, 4rem);
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .hero-visual img {
+        width: 100%;
+        height: auto;
+        display: block;
+        will-change: opacity;
+      }
+
+      @media (min-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1.2fr 1fr;
+          align-items: center;
+        }
+      }
+
+      /* Critical Nav CSS - prevents layout shift */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      /* Critical Footer CSS - prevents CLS 0.317 */
+      .footer {
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+        padding: 3.5rem 0 2.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        color: var(--text-muted);
+        margin-top: 4rem;
+        min-height: 550px;
+        height: 550px;
+        overflow: hidden;
+        content-visibility: auto;
+        contain-intrinsic-size: auto 550px;
+      }
+
+      @media (min-width: 768px) {
+        .footer {
+          min-height: 350px;
+          height: 350px;
+          contain-intrinsic-size: auto 350px;
+        }
+      }
+
+      /* Critical H1 CSS - eliminates 2.94s render delay */
+      h1 {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        line-height: 1.2;
+        margin: 0 0 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Page shell - prevent CLS by reserving space */
+      .page-shell {
+        width: min(96vw, var(--layout-max-width));
+        margin: 0 auto;
+        padding: 2rem clamp(1.5rem, 4vw, 3rem) 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        min-height: 100vh;
+      }
+
+      /* Button styles for hero CTA */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.875rem 2rem;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn.primary {
+        background: var(--btn-primary-bg);
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3);
+      }
+
+      .btn.primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(6, 182, 212, 0.4);
+      }
+    </style>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://legalcrest.com/" />
+    <meta property="og:title" content="Legal Crest - Legal Marketing Studio" />
+    <meta property="og:description" content="Demand architecture and reputation stewardship for Am Law 100, elite boutiques, and in-house teams that need measurable momentum across every jurisdiction." />
+    <meta property="og:image" content="https://legalcrest.com/og-image.jpg" />
+    <meta property="og:site_name" content="Legal Crest" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://legalcrest.com/" />
+    <meta property="twitter:title" content="Legal Crest - Legal Marketing Studio" />
+    <meta property="twitter:description" content="Strategic legal marketing solutions for elite law firms and in-house teams." />
+    <meta property="twitter:image" content="https://legalcrest.com/og-image.jpg" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.svg" />
+    <link rel="mask-icon" href="/favicon.svg" color="#06b6d4" />
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Legal Crest",
+      "description": "Elite legal marketing studio specializing in regulatory strategy, litigation campaigns, deal velocity, crisis management, and thought leadership for Am Law 100 firms and boutiques.",
+      "url": "https://legalcrest.com",
+      "logo": "https://legalcrest.com/favicon.svg",
+      "telephone": "+1-332-555-7180",
+      "email": "intake@legalcrest.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "New York",
+        "addressCountry": "US"
+      },
+      "areaServed": "Worldwide",
+      "sameAs": [
+        "https://linkedin.com/company/legalcrest",
+        "https://twitter.com/legalcrest"
+      ],
+      "priceRange": "$$$$"
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Loading Skeleton - Shows immediately while JS loads -->
+    <div id="app-loader">
+      <nav class="skeleton-nav">
+        <div class="skeleton-logo"></div>
+        <div class="skeleton-nav-links">
+          <div class="skeleton-link"></div>
+          <div class="skeleton-link"></div>
+          <div class="skeleton-link"></div>
+          <div class="skeleton-link"></div>
+          <div class="skeleton-link"></div>
+        </div>
+      </nav>
+      <section class="skeleton-hero">
+        <div class="skeleton-hero-grid">
+          <div>
+            <p class="skeleton-eyebrow">Professional Legal Services</p>
+            <h1 class="skeleton-h1">
+              Expert Legal Representation You Can Trust
+            </h1>
+            <p class="skeleton-lead">
+              Legal Crest is a full-service law firm providing expert legal counsel across corporate law, litigation, real estate, and crisis management.
+            </p>
+            <div class="skeleton-button"></div>
+          </div>
+          <div class="skeleton-image"></div>
+        </div>
+      </section>
+      <!-- Skeleton Footer - reserves space to prevent CLS 0.317 -->
+      <footer class="skeleton-footer"></footer>
+    </div>
+
+    <!-- Vue App Mount Point -->
+    <div id="app"></div>
+
+    <!-- Main application script -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
